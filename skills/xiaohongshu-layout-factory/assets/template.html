@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080,height=1440">
+<title>小红书排版 · 模板</title>
+<!-- 字体加载（国内优先） -->
+<style>html:not(.fonts-ok) body{visibility:hidden;}</style>
+<script>
+(function () {
+  var q = 'family=LXGW+WenKai+TC&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600&family=Caveat:wght@400;600&display=swap';
+  var sources = [
+    'https://fonts.font.im/css2?' + q,
+    'https://fonts.loli.net/css2?' + q,
+    'https://fonts.googleapis.com/css2?' + q
+  ];
+  function load(href) {
+    return new Promise(function (resolve, reject) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = href;
+      l.onload = function () { resolve(); };
+      l.onerror = function () { reject(new Error(href)); };
+      document.head.appendChild(l);
+    });
+  }
+  function ready() {
+    var p = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    p.then(function () { document.documentElement.classList.add('fonts-ok'); });
+  }
+  (async function () {
+    for (var i = 0; i < sources.length; i++) {
+      try { await load(sources[i]); ready(); return; } catch (e) {}
+    }
+    ready();
+  })();
+})();
+</script>
+<style>
+/* ===== Design Tokens (替换为你的 IP 色板) ===== */
+:root {
+  --bg-a: #f5f0e8;
+  --bg-b: #efe8d8;
+  --bg-c: #e8e0d0;
+  --hero-glow-a: rgba(210, 180, 140, 0.15);
+  --hero-glow-b: rgba(210, 180, 140, 0.05);
+  --title: #3a3228;
+  --accent: #c8a060;
+  --gold: #b8944a;
+  --gold-soft: #d4b87a;
+  --gold-deep: #8a6e30;
+  --pop: #d9604a;
+  --line: #d4c8b0;
+  --text: #4a4038;
+  --text-light: #8a7e70;
+  --chip-bg: rgba(200, 160, 96, 0.12);
+  --chip-border: var(--gold);
+  --font-zh: 'LXGW WenKai TC', serif;
+  --font-en: 'Fraunces', serif;
+  --font-hand: 'Caveat', cursive;
+  --glow-a: var(--gold-soft);
+  --glow-b: var(--gold-deep);
+  --theme-name: '主题名称（替换）';
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1440px; overflow: hidden; font-family: var(--font-zh); color: var(--text); background: var(--bg-a); }
+.page { position: relative; width: 1080px; height: 1440px; overflow: hidden; background: linear-gradient(135deg, var(--bg-a), var(--bg-b), var(--bg-c)); }
+
+/* ===== 零投影禁令 ===== */
+/* 全页禁止 box-shadow / drop-shadow */
+
+/* ===== 装饰 ===== */
+.stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.star { position: absolute; color: var(--gold); opacity: 0.22; font-size: 20px; }
+.star.s1 { top: 60px; left: 60px; }
+.star.s2 { top: 80px; right: 100px; font-size: 14px; }
+.star.s3 { bottom: 120px; left: 90px; font-size: 14px; }
+.star.s4 { bottom: 80px; right: 70px; }
+.star.s5 { top: 50%; left: 40px; font-size: 16px; opacity: 0.15; }
+
+/* ===== 封面 Hero (骨架 A) ===== */
+.hero { position: relative; width: 100%; height: 100%; padding: 60px; }
+.hero .chip { display: inline-block; padding: 8px 20px; border: 1.5px dashed var(--chip-border); border-radius: 999px; color: var(--gold); font-size: 16px; letter-spacing: 2px; background: var(--chip-bg); }
+.hero h1 { font-family: var(--font-zh); font-size: 104px; font-weight: 600; line-height: 1.15; color: var(--title); margin-top: 40px; max-width: 640px; }
+.hero h1 .hl { color: var(--accent); }
+.hero .subtitle { font-family: var(--font-en); font-style: italic; font-size: 22px; color: var(--text-light); margin-top: 12px; }
+.hero .hook { font-size: 30px; line-height: 1.6; color: var(--text); margin-top: 28px; max-width: 520px; }
+.hero .hook .hl { color: var(--accent); }
+.ip-glow { position: absolute; bottom: 0; right: 0; width: 560px; height: 560px; background: radial-gradient(ellipse at center, var(--glow-a) 0%, var(--glow-b) 50%, transparent 70%); z-index: 1; pointer-events: none; }
+.ip { position: absolute; bottom: 60px; right: 40px; width: 520px; z-index: 3; }
+.ip img { width: 100%; height: auto; display: block; }
+
+/* ===== 内容页 (骨架 B) ===== */
+.content { position: relative; width: 100%; height: 100%; padding: 60px; }
+.sec-label { font-family: var(--font-en); font-style: italic; font-size: 16px; color: var(--text-light); letter-spacing: 1px; }
+.content h2 { font-family: var(--font-zh); font-size: 58px; font-weight: 600; color: var(--title); margin-top: 8px; max-width: 700px; }
+.content h2 .hl { color: var(--accent); }
+.host { position: absolute; top: 74px; right: 60px; z-index: 5; }
+.host .av { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold); overflow: hidden; }
+/* 头像基准校准：width:130% + object-position:top center 起步，微调 margin-top/margin-left */
+.host .av img { width: 130%; height: 100%; object-fit: cover; object-position: top center; display: block; margin-top: -4px; margin-left: -12%; }
+
+/* 编号卡 numcard */
+.numcards { display: flex; flex-direction: column; gap: 18px; margin-top: 30px; }
+.numcard { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: 1.5px solid var(--line); border-radius: 12px; background: transparent; }
+.numcard .num { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-en); font-size: 16px; font-weight: 600; }
+.numcard .body { flex: 1; }
+.numcard .body .tt { font-size: 20px; font-weight: 600; color: var(--title); }
+.numcard .body .desc { font-size: 16px; color: var(--text); line-height: 1.6; margin-top: 4px; }
+.numcard .body .ex { font-size: 14px; color: var(--text-light); margin-top: 4px; }
+
+/* 双栏对比 */
+.dual { display: flex; gap: 20px; margin-top: 30px; }
+.dual .col { flex: 1; padding: 20px; border: 1.5px solid var(--line); border-radius: 12px; background: transparent; }
+.dual .col .tag { display: inline-block; padding: 4px 12px; border: 1.5px dashed var(--gold); border-radius: 999px; font-size: 13px; color: var(--gold); margin-bottom: 10px; }
+.dual .col .ctt { font-size: 18px; line-height: 1.7; }
+
+/* 时间轴行 */
+.timeline { margin-top: 30px; border-left: 2px solid var(--line); padding-left: 24px; display: flex; flex-direction: column; gap: 16px; }
+.tl-item { position: relative; font-size: 18px; line-height: 1.6; padding-left: 12px; }
+.tl-item::before { content: ''; position: absolute; left: -30px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+
+/* 清单行 */
+.listrows { margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+.listrow { display: flex; gap: 10px; font-size: 18px; line-height: 1.6; }
+.listrow .dot { color: var(--gold); }
+
+/* 金句 */
+.quote { margin-top: 24px; padding: 12px 20px; border-left: 3px solid var(--gold); font-size: 22px; line-height: 1.6; color: var(--title); }
+.quote .hl { color: var(--accent); }
+
+/* 小立绘 */
+.ip-sm { position: absolute; bottom: 60px; right: 40px; width: 300px; z-index: 3; }
+.ip-sm img { width: 100%; height: auto; display: block; }
+
+/* ===== 案例页 (骨架 C) ===== */
+.case { position: relative; width: 100%; height: 100%; padding: 60px; }
+.case .frame { width: 960px; height: 470px; margin-top: 20px; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.case .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.case .prompt { margin-top: 16px; padding: 14px 18px; border-left: 3px solid var(--gold); font-size: 16px; line-height: 1.6; color: var(--text); max-height: 240px; overflow-y: auto; }
+.case .prompt .label { font-family: var(--font-en); font-size: 12px; color: var(--text-light); letter-spacing: 1px; margin-bottom: 6px; }
+
+/* ===== 收尾 Hero (骨架 D) ===== */
+.finale { position: relative; width: 100%; height: 100%; padding: 60px; }
+.finale .chip { display: inline-block; padding: 8px 20px; border: 1.5px dashed var(--chip-border); border-radius: 999px; color: var(--gold); font-size: 16px; letter-spacing: 2px; background: var(--chip-bg); }
+.finale h1 { font-family: var(--font-zh); font-size: 96px; font-weight: 600; line-height: 1.15; color: var(--title); margin-top: 36px; max-width: 680px; }
+.finale h1 .hl { color: var(--accent); }
+.finale .actions { font-size: 24px; line-height: 1.7; color: var(--text); margin-top: 24px; }
+.finale .handwrite { font-family: var(--font-hand); font-size: 28px; color: var(--gold); margin-top: 16px; }
+.finale .guide { font-size: 18px; color: var(--text-light); margin-top: 20px; line-height: 1.6; }
+
+/* ===== Footer ===== */
+.footer { position: absolute; bottom: 60px; left: 60px; right: 60px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-light); z-index: 4; }
+.footer .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin: 0 8px; vertical-align: middle; }
+.footer .right { color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ★ 封面 Hero (骨架 A) ★ -->
+  <div class="hero">
+    <div class="chip">✦ ✧ ★ ✧ 栏目名 · 主题标签（替换）</div>
+    <h1>大标题上半句（替换）<br><span class="hl">下半句带强调词</span></h1>
+    <div class="subtitle">english italic subtitle here</div>
+    <div class="hook">钩子第一行（替换）<br>第二行可用 <span class="hl">高亮词</span> 点一下<br>第三行收住</div>
+    <div class="ip-glow"></div>
+    <div class="ip"><img src="assets/hero.png" alt="IP"></div>
+    <div class="footer"><span>品牌署名（替换）<span class="dot"></span>向左滑动</span></div>
+  </div>
+
+  <!-- ★ 内容页 (骨架 B) — 编号卡示例 ★ -->
+  <div class="content">
+    <div class="sec-label">✦ ★ ✧ ✧ SECTION LABEL</div>
+    <h2>本页标题（替换）</h2>
+    <div class="host"><div class="av"><img src="assets/host.png" alt="host"></div></div>
+    <div class="numcards">
+      <div class="numcard">
+        <div class="num">01</div>
+        <div class="body">
+          <div class="tt">要点标题（替换）</div>
+          <div class="desc">一句话说清这个要点在讲什么（替换）</div>
+          <div class="ex">例子 A · 例子 B（替换）</div>
+        </div>
+      </div>
+      <div class="numcard">
+        <div class="num">02</div>
+        <div class="body">
+          <div class="tt">要点标题（替换）</div>
+          <div class="desc">一句话说清这个要点在讲什么（替换）</div>
+          <div class="ex">例子 A · 例子 B（替换）</div>
+        </div>
+      </div>
+    </div>
+    <div class="quote">金句第一行（替换）<br><span class="hl">第二行带高亮</span></div>
+    <div class="ip-sm"><img src="assets/action.png" alt="action"></div>
+    <div class="footer"><span>品牌署名（替换）<span class="dot"></span>向左滑动</span></div>
+  </div>
+
+  <!-- ★ 案例页 (骨架 C) ★ -->
+  <div class="case">
+    <div class="sec-label">✦ ✧ SHOWCASE 01</div>
+    <h2>案例名（替换）</h2>
+    <div class="frame"><img src="assets/case.jpg" alt="case"></div>
+    <div class="prompt"><div class="label">FULL PROMPT · ENGLISH</div>完整提示词全文（替换，不节选）</div>
+    <div class="footer"><span>品牌署名（替换）<span class="dot"></span>向左滑动</span></div>
+  </div>
+
+  <!-- ★ 收尾 Hero (骨架 D) ★ -->
+  <div class="finale">
+    <div class="chip">✦ ✧ ★ ✧ YOUR TURN</div>
+    <h1>行动号召上句（替换）<br><span class="hl">关键词下句</span></h1>
+    <div class="actions">行动要点一 · 要点二 · 要点三（替换）</div>
+    <div class="handwrite">short handwritten note</div>
+    <div class="guide">✦ 先收藏（轻引导，替换）<br>评论区互动引导（替换）</div>
+    <div class="ip-glow"></div>
+    <div class="ip"><img src="assets/hero.png" alt="IP"></div>
+    <div class="footer"><span>品牌署名（替换）<span class="dot"></span></span><span class="right">@账号名（替换）</span></div>
+  </div>
+
+  <!-- 装饰星点 -->
+  <div class="stars">
+    <span class="star s1">✦</span>
+    <span class="star s2">✧</span>
+    <span class="star s3">★</span>
+    <span class="star s4">✦</span>
+    <span class="star s5">✧</span>
+  </div>
+</div>
+</body>
+</html>
